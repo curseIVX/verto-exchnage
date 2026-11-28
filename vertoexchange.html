@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LPU VertoExchange AI — Campus Rental & Buy/Sell Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lpu: {
+              orange: '#EF7D1A',
+              orangeDark: '#D46608',
+              orangeLight: '#FFF4EA',
+              dark: '#141416',
+              charcoal: '#222226'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F8F9FA; color: #141416; }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .tour-highlight {
+      position: relative;
+      z-index: 60 !important;
+      box-shadow: 0 0 0 4px #EF7D1A, 0 0 0 9999px rgba(10, 10, 14, 0.76);
+      border-radius: 1.25rem;
+      transition: all 0.35s ease;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: ticker 34s linear infinite;
+    }
+    .animate-ticker:hover { animation-play-state: paused; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #EF7D1A; }
+  </style>
+</head>
+<body class="antialiased selection:bg-lpu-orange selection:text-white">
+
+  <!-- REUSABLE EXACT OFFICIAL LPU SEAL VECTOR DEFINITION -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <defs>
+      <clipPath id="lpu-inner-clip">
+        <circle cx="100" cy="100" r="63" />
+      </clipPath>
+      <path id="lpu-top-arc" d="M 24,100 A 76,76 0 1,1 176,100" />
+      <path id="lpu-bottom-arc" d="M 14,100 A 86,86 0 0,0 186,100" />
+      <g id="lpu-official-seal">
+        <!-- Outer White Ring -->
+        <circle cx="100" cy="100" r="97" fill="#FFFFFF" stroke="#18181B" stroke-width="3" />
+        <!-- Inner Orange Disc -->
+        <circle cx="100" cy="100" r="64" fill="#EF7D1A" />
+        <!-- Black Sunburst Rays radiating from bottom-left -->
+        <g clip-path="url(#lpu-inner-clip)" fill="#18181B">
+          <polygon points="42,148 59,34 73,34" />
+          <polygon points="42,148 102,32 121,36" />
+          <polygon points="42,148 148,54 164,72" />
+          <polygon points="42,148 168,96 168,116" />
+          <polygon points="42,148 162,138 145,156" />
+        </g>
+        <!-- Inner Circle Crisp Outline -->
+        <circle cx="100" cy="100" r="64" fill="none" stroke="#18181B" stroke-width="2.5" />
+        <!-- University Name Top Arc -->
+        <text fill="#18181B" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.4">
+          <textPath href="#lpu-top-arc" startOffset="50%" text-anchor="middle">LOVELY PROFESSIONAL UNIVERSITY</textPath>
+        </text>
+        <!-- Side Divider Dots -->
+        <circle cx="22.5" cy="121" r="4.3" fill="#18181B" />
+        <circle cx="177.5" cy="121" r="4.3" fill="#18181B" />
+        <!-- Location Bottom Arc -->
+        <text fill="#18181B" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" letter-spacing="1.6">
+          <textPath href="#lpu-bottom-arc" startOffset="50%" text-anchor="middle">PUNJAB (INDIA)</textPath>
+        </text>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- LIVE CAMPUS ACTIVITY TICKER -->
+  <div class="bg-lpu-dark text-zinc-300 text-[11px] py-2 overflow-hidden border-b border-zinc-800">
+    <div class="animate-ticker flex items-center gap-10 whitespace-nowrap">
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> <strong class="text-white">LIVE:</strong> Aarav Sharma rented <em>Casio fx-991EX</em> at Block 32 (₹35/day)</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-lpu-orange"></span> <strong class="text-white">NEW:</strong> Priya Nair listed <em>Hero Sprint Cycle</em> near GH-3 (Rent ₹60/day • Buy ₹3,400)</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> <strong class="text-white">SOLD:</strong> Engineering Drawing Drafter bought at Uni-Mall Atrium (₹420)</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> <strong class="text-white">AI TREND:</strong> Scientific calculators &amp; lab coats demand +48% this week</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> <strong class="text-white">LIVE:</strong> Aarav Sharma rented <em>Casio fx-991EX</em> at Block 32 (₹35/day)</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-lpu-orange"></span> <strong class="text-white">NEW:</strong> Priya Nair listed <em>Hero Sprint Cycle</em> near GH-3 (Rent ₹60/day • Buy ₹3,400)</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> <strong class="text-white">SOLD:</strong> Engineering Drawing Drafter bought at Uni-Mall Atrium (₹420)</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> <strong class="text-white">AI TREND:</strong> Scientific calculators &amp; lab coats demand +48% this week</span>
+    </div>
+  </div>
+
+  <!-- SLEEK SINGLE-LINE NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Official LPU Seal + Brand -->
+      <a href="#hero" class="flex items-center gap-3 shrink-0 group">
+        <svg viewBox="0 0 200 200" class="w-11 h-11 shrink-0 drop-shadow-sm group-hover:scale-105 transition" aria-label="Lovely Professional University Logo">
+          <use href="#lpu-official-seal" />
+        </svg>
+        <div class="leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-extrabold text-lg tracking-tight text-lpu-dark whitespace-nowrap">Verto<span class="text-lpu-orange">Exchange</span></span>
+            <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-lpu-orangeLight text-lpu-orangeDark rounded border border-lpu-orange/30">AI</span>
+          </div>
+          <p class="text-[11px] text-zinc-500 whitespace-nowrap hidden sm:block">LPU Campus Rental &amp; Resale</p>
+        </div>
+      </a>
+
+      <!-- Single-Line Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-semibold text-zinc-600 whitespace-nowrap">
+        <a href="#tour-overview" class="hover:text-lpu-orange transition">Tour</a>
+        <a href="#ai-concierge" class="hover:text-lpu-orange transition">VertoAI</a>
+        <a href="#marketplace" class="hover:text-lpu-orange transition">Marketplace</a>
+        <a href="#campus-zones" class="hover:text-lpu-orange transition">Meetup Zones</a>
+        <a href="#dashboard" class="hover:text-lpu-orange transition inline-flex items-center gap-1.5">
+          My Hub
+          <span id="nav-order-badge" class="px-1.5 py-0.2 bg-lpu-dark text-white text-[10px] rounded-full">1</span>
+        </a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+        <button onclick="startGuidedTour()" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-zinc-200 text-zinc-700 hover:border-lpu-orange hover:text-lpu-orange transition bg-white">
+          <i data-lucide="compass" class="w-3.5 h-3.5 text-lpu-orange"></i>
+          Interactive Tour
+        </button>
+        <button onclick="openListModal()" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-lpu-orange text-white hover:bg-lpu-orangeDark shadow-sm shadow-lpu-orange/25 transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>List Item</span>
+        </button>
+        <button onclick="toggleProfileModal()" title="Verified LPU Student Profile" class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-zinc-200 transition border border-zinc-200">
+          <div class="w-7 h-7 rounded-md bg-lpu-dark text-lpu-orange font-bold text-xs flex items-center justify-center">RS</div>
+          <div class="hidden xl:block text-left leading-none">
+            <div class="text-xs font-semibold text-zinc-800">Rohan S.</div>
+            <div class="text-[10px] text-emerald-600 font-medium mt-0.5 flex items-center gap-0.5">
+              <i data-lucide="badge-check" class="w-3 h-3"></i> 12308412
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- SECTION 1: HERO LANDING                                   -->
+    <!-- ========================================================= -->
+    <section id="hero" class="relative overflow-hidden bg-lpu-dark text-white py-14 lg:py-20">
+      <div class="absolute -top-32 -right-20 w-[440px] h-[440px] bg-lpu-orange/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 left-0 w-80 h-80 bg-lpu-orange/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-orange-200">
+            <span class="w-2 h-2 rounded-full bg-lpu-orange animate-pulse"></span>
+            Lovely Professional University • Phagwara Campus Marketplace
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08]">
+            Rent What You Need.<br/>
+            Sell What You Don't.<br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-lpu-orange to-amber-300">Powered by Campus AI.</span>
+          </h1>
+
+          <p class="text-zinc-300 text-base sm:text-lg max-w-xl leading-relaxed">
+            LPU's peer-to-peer rental and resale platform. List gear in seconds with AI pricing, rent calculators or cameras by the day, and meet safely at Uni-Mall, Block 32, or your hostel gate.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="startGuidedTour()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-lpu-orange hover:bg-lpu-orangeDark text-white text-sm font-semibold shadow-lg shadow-lpu-orange/30 transition">
+              <i data-lucide="play-circle" class="w-4 h-4"></i>
+              Start Interactive Tour
+            </button>
+            <a href="#marketplace" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-lpu-dark hover:bg-zinc-100 text-sm font-semibold transition">
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-lpu-orange"></i>
+              Browse Marketplace
+            </a>
+            <button onclick="openListModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-zinc-700 hover:border-lpu-orange text-zinc-200 hover:text-white text-sm font-medium transition">
+              <i data-lucide="sparkles" class="w-4 h-4 text-lpu-orange"></i>
+              Upload &amp; AI Price
+            </button>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-3 gap-6 pt-5 border-t border-zinc-800 max-w-lg">
+            <div>
+              <div class="text-2xl font-display font-bold text-white">₹0</div>
+              <div class="text-xs text-zinc-400">Campus Delivery Fee</div>
+            </div>
+            <div>
+              <div class="text-2xl font-display font-bold text-lpu-orange">100%</div>
+              <div class="text-xs text-zinc-400">@lpu.in Verified IDs</div>
+            </div>
+            <div>
+              <div class="text-2xl font-display font-bold text-white">10 sec</div>
+              <div class="text-xs text-zinc-400">AI Smart Listing</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Showcase Card with Official LPU Seal -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-zinc-900/95 border border-zinc-700/80 p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
+              <div class="flex items-center gap-3.5">
+                <svg viewBox="0 0 200 200" class="w-12 h-12 shrink-0">
+                  <use href="#lpu-official-seal" />
+                </svg>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-lpu-orange font-bold">Verified Campus Exchange</div>
+                  <div class="font-display font-bold text-white text-base">Lovely Professional University</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-semibold border border-emerald-500/30">Live AI</span>
+            </div>
+
+            <div class="py-5 space-y-3.5">
+              <div class="p-4 rounded-2xl bg-zinc-800/80 border border-zinc-700/80 flex items-center gap-4">
+                <div class="w-14 h-14 rounded-xl bg-lpu-orange/15 border border-lpu-orange/40 flex items-center justify-center shrink-0">
+                  <i data-lucide="camera" class="w-7 h-7 text-lpu-orange"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold text-sm text-white truncate">Sony Alpha A6400 Kit</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-lpu-orange/20 text-lpu-orange font-semibold shrink-0">AI Priced</span>
+                  </div>
+                  <p class="text-xs text-zinc-400 mt-0.5">Pickup: Unipolis / Block 32 • YouthVibe Ready</p>
+                  <div class="flex items-center gap-3 mt-2 text-xs">
+                    <span class="text-emerald-400 font-bold">Rent ₹350/day</span>
+                    <span class="text-zinc-600">|</span>
+                    <span class="text-white font-bold">Buy ₹44,500</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-gradient-to-r from-lpu-orange/15 to-amber-500/10 border border-lpu-orange/30">
+                <div class="flex items-center gap-2 text-xs font-bold text-lpu-orange mb-1">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  VertoAI Campus Insights
+                </div>
+                <p class="text-xs text-zinc-300 leading-relaxed">
+                  Students save up to <strong class="text-white">76%</strong> renting calculators, drafters, lab coats, and cycles from campus peers instead of buying new.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
+              <span>Zones: Uni-Mall • Block 32 • BH/GH Gates</span>
+              <a href="#tour-overview" class="text-lpu-orange font-semibold hover:underline inline-flex items-center gap-1">
+                Explore Tour <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: PLATFORM SECTION-BY-SECTION TOUR               -->
+    <!-- ========================================================= -->
+    <section id="tour-overview" class="py-16 bg-white border-b border-zinc-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-lpu-orange bg-lpu-orangeLight px-3 py-1 rounded-full">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i> Complete Platform Tour
+            </span>
+            <h2 class="font-display text-3xl font-extrabold text-lpu-dark mt-3">How VertoExchange Works</h2>
+            <p class="text-zinc-600 text-sm mt-2 max-w-2xl">
+              Explore every section of the LPU marketplace below. Click any card to jump directly to that feature, or launch the guided spotlight walkthrough.
+            </p>
+          </div>
+          <button onclick="startGuidedTour()" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-lpu-dark hover:bg-lpu-charcoal text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            <i data-lucide="navigation" class="w-4 h-4 text-lpu-orange"></i>
+            Launch Spotlight Tour
+          </button>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div onclick="jumpToSection('ai-concierge')" class="cursor-pointer group p-6 rounded-2xl border border-zinc-200 bg-zinc-50/50 hover:bg-white hover:border-lpu-orange hover:shadow-lg transition">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-lpu-orangeLight text-lpu-orange flex items-center justify-center group-hover:bg-lpu-orange group-hover:text-white transition">
+                <i data-lucide="bot" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[11px] font-bold text-zinc-400 tracking-wider">01 / AI MATCH</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-lpu-dark group-hover:text-lpu-orange transition">VertoAI Smart Concierge</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">
+              Describe what you need in plain English (e.g., <em>"exam calculator near Block 32"</em>) and AI ranks matching rentals and deals instantly.
+            </p>
+          </div>
+
+          <div onclick="jumpToSection('marketplace')" class="cursor-pointer group p-6 rounded-2xl border border-zinc-200 bg-zinc-50/50 hover:bg-white hover:border-lpu-orange hover:shadow-lg transition">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-lpu-orangeLight text-lpu-orange flex items-center justify-center group-hover:bg-lpu-orange group-hover:text-white transition">
+                <i data-lucide="repeat" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[11px] font-bold text-zinc-400 tracking-wider">02 / MARKET</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-lpu-dark group-hover:text-lpu-orange transition">Dual Rent &amp; Buy Engine</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">
+              Every listing supports daily/weekly rental, outright purchase, or both—filtered across Electronics, Cycles, Books, Lab Gear &amp; Cameras.
+            </p>
+          </div>
+
+          <div onclick="openListModal()" class="cursor-pointer group p-6 rounded-2xl border border-zinc-200 bg-zinc-50/50 hover:bg-white hover:border-lpu-orange hover:shadow-lg transition">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-lpu-orangeLight text-lpu-orange flex items-center justify-center group-hover:bg-lpu-orange group-hover:text-white transition">
+                <i data-lucide="wand-2" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[11px] font-bold text-zinc-400 tracking-wider">03 / UPLOAD</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-lpu-dark group-hover:text-lpu-orange transition">AI Lister Studio</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">
+              Upload a photo, type the item name, and click <strong>AI Auto-Fill &amp; Price</strong> to generate campus descriptions and optimal ₹ rates automatically.
+            </p>
+          </div>
+
+          <div onclick="jumpToSection('campus-zones')" class="cursor-pointer group p-6 rounded-2xl border border-zinc-200 bg-zinc-50/50 hover:bg-white hover:border-lpu-orange hover:shadow-lg transition">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-lpu-orangeLight text-lpu-orange flex items-center justify-center group-hover:bg-lpu-orange group-hover:text-white transition">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[11px] font-bold text-zinc-400 tracking-wider">04 / ZONES</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-lpu-dark group-hover:text-lpu-orange transition">LPU Safe Meetup Zones</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">
+              Exchange items safely at CCTV-monitored landmarks: Uni-Mall Atrium, Block 32 Lobby, BH/GH Hostel Gates, and Central Library.
+            </p>
+          </div>
+
+          <div onclick="jumpToSection('dashboard')" class="cursor-pointer group p-6 rounded-2xl border border-zinc-200 bg-zinc-50/50 hover:bg-white hover:border-lpu-orange hover:shadow-lg transition">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-lpu-orangeLight text-lpu-orange flex items-center justify-center group-hover:bg-lpu-orange group-hover:text-white transition">
+                <i data-lucide="qr-code" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[11px] font-bold text-zinc-400 tracking-wider">05 / ORDERS</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-lpu-dark group-hover:text-lpu-orange transition">My VertoHub &amp; QR Pass</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">
+              Manage active rentals, purchases, saved items, and your own listings. Every order generates a verified LPU QR Handover Pass.
+            </p>
+          </div>
+
+          <div onclick="toggleProfileModal()" class="cursor-pointer group p-6 rounded-2xl border border-zinc-200 bg-zinc-50/50 hover:bg-white hover:border-lpu-orange hover:shadow-lg transition">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-lpu-orangeLight text-lpu-orange flex items-center justify-center group-hover:bg-lpu-orange group-hover:text-white transition">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[11px] font-bold text-zinc-400 tracking-wider">06 / TRUST</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-lpu-dark group-hover:text-lpu-orange transition">VertoTrust ID &amp; Chat</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">
+              Zero security deposit for verified <code>@lpu.in</code> student registration numbers, plus built-in direct chat with campus sellers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: VERTO-AI SMART SEARCH CONCIERGE                -->
+    <!-- ========================================================= -->
+    <section id="ai-concierge" class="py-12 bg-gradient-to-b from-orange-50/50 to-transparent border-b border-zinc-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-white border border-zinc-200 shadow-lg shadow-zinc-900/5 p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-lpu-orange text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="font-display text-xl font-bold text-lpu-dark">VertoAI Smart Matcher</h2>
+                <p class="text-xs text-zinc-500">Ask in natural language — AI finds the closest LPU rental or resale match</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full self-start">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> AI Ready
+            </span>
+          </div>
+
+          <form onsubmit="handleAiSearch(event)" class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+              <input id="ai-query-input" type="text"
+                placeholder="Try: 'scientific calculator near Block 32' or 'rent camera for YouthVibe'..."
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-zinc-300 focus:border-lpu-orange focus:ring-2 focus:ring-lpu-orange/15 outline-none text-sm" />
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-lpu-dark hover:bg-lpu-orange text-white font-semibold text-sm transition flex items-center justify-center gap-2 shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Ask VertoAI
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-2 mt-4">
+            <span class="text-xs text-zinc-400 font-medium">Quick prompts:</span>
+            <button onclick="runQuickPrompt('calculator exam Block 32')" class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-zinc-100 hover:bg-lpu-orangeLight hover:text-lpu-orangeDark text-zinc-700 transition">
+              <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Calculator at Block 32
+            </button>
+            <button onclick="runQuickPrompt('rent camera YouthVibe')" class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-zinc-100 hover:bg-lpu-orangeLight hover:text-lpu-orangeDark text-zinc-700 transition">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i> Rent DSLR for YouthVibe
+            </button>
+            <button onclick="runQuickPrompt('cycle hostel BH')" class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-zinc-100 hover:bg-lpu-orangeLight hover:text-lpu-orangeDark text-zinc-700 transition">
+              <i data-lucide="bike" class="w-3.5 h-3.5"></i> Cycle near BH Hostels
+            </button>
+            <button onclick="runQuickPrompt('lab coat drafter')" class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-zinc-100 hover:bg-lpu-orangeLight hover:text-lpu-orangeDark text-zinc-700 transition">
+              <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> Lab Coat &amp; Drafter
+            </button>
+            <button onclick="clearAllFilters()" class="text-xs px-2 py-1 text-zinc-500 hover:text-lpu-dark underline ml-auto">Reset</button>
+          </div>
+
+          <div id="ai-response-box" class="hidden mt-5 p-4 rounded-2xl bg-lpu-orangeLight border border-lpu-orange/30 text-sm text-zinc-800 flex items-start gap-3">
+            <i data-lucide="bot" class="w-5 h-5 text-lpu-orange shrink-0 mt-0.5"></i>
+            <div id="ai-response-text" class="leading-relaxed text-xs sm:text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: LIVE CAMPUS MARKETPLACE                        -->
+    <!-- ========================================================= -->
+    <section id="marketplace" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-7">
+        <div>
+          <h2 class="font-display text-3xl font-extrabold text-lpu-dark">LPU Campus Marketplace</h2>
+          <p class="text-zinc-600 text-sm mt-1">Verified items listed by LPU students. Rent daily or buy outright with zero platform fee.</p>
+        </div>
+
+        <div class="inline-flex p-1 rounded-xl bg-zinc-200/80 self-start">
+          <button onclick="setModeFilter('all')" id="mode-all" class="mode-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-lpu-dark shadow-sm transition">All Items</button>
+          <button onclick="setModeFilter('rent')" id="mode-rent" class="mode-btn px-4 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 hover:text-lpu-dark transition">Rent Only</button>
+          <button onclick="setModeFilter('buy')" id="mode-buy" class="mode-btn px-4 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 hover:text-lpu-dark transition">Buy Only</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-zinc-200">
+        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <label for="zone-select" class="text-xs font-semibold text-zinc-500">Pickup Zone:</label>
+          <select id="zone-select" onchange="setZoneFilter(this.value)" class="text-xs sm:text-sm rounded-xl border border-zinc-300 bg-white px-3 py-2 font-medium text-zinc-700 focus:border-lpu-orange outline-none">
+            <option value="all">All LPU Campus</option>
+            <option value="Uni-Mall">Uni-Mall Atrium</option>
+            <option value="Block 32">Block 32 (CSE Hub)</option>
+            <option value="Block 34">Block 34 / 38</option>
+            <option value="BH Hostels">Boys Hostels (BH-1..8)</option>
+            <option value="GH Hostels">Girls Hostels (GH-1..6)</option>
+            <option value="Central Library">Central Library &amp; Unipolis</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+      <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-zinc-300">
+        <i data-lucide="package-search" class="w-11 h-11 text-zinc-400 mx-auto mb-3"></i>
+        <h3 class="font-display font-bold text-lg text-zinc-800">No items match this filter</h3>
+        <p class="text-sm text-zinc-500 mt-1 mb-4">Clear your active filters or upload the first listing in this category.</p>
+        <button onclick="clearAllFilters()" class="px-5 py-2.5 rounded-xl bg-lpu-orange text-white text-xs font-semibold">Show All Listings</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: LPU CAMPUS SAFE MEETUP ZONES                   -->
+    <!-- ========================================================= -->
+    <section id="campus-zones" class="py-16 bg-lpu-dark text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-lpu-orange">Hyper-Local Campus Logistics</span>
+            <h2 class="font-display text-3xl font-extrabold mt-2">LPU Verified Safe Meetup Zones</h2>
+            <p class="text-zinc-400 text-sm mt-2 max-w-2xl">
+              Click any campus landmark below to filter available items right around that building.
+            </p>
+          </div>
+          <div class="text-xs text-zinc-300 bg-zinc-800/90 border border-zinc-700 px-4 py-2.5 rounded-xl inline-flex items-center gap-2 self-start">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+            24x7 Security CCTV &amp; Guarded Campus Zones
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="campus-zones-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6: MY VERTOHUB                                    -->
+    <!-- ========================================================= -->
+    <section id="dashboard" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <h2 class="font-display text-3xl font-extrabold text-lpu-dark">My VertoHub</h2>
+          <p class="text-zinc-600 text-sm mt-1">Track active rentals, orders, QR handover passes, and your uploaded campus items.</p>
+        </div>
+        <div class="flex gap-1.5 bg-zinc-200/80 p-1 rounded-xl self-start">
+          <button onclick="switchHubTab('orders')" id="hub-tab-orders" class="px-4 py-2 rounded-lg text-xs font-semibold bg-white text-lpu-dark shadow-sm">Orders &amp; Rentals</button>
+          <button onclick="switchHubTab('listings')" id="hub-tab-listings" class="px-4 py-2 rounded-lg text-xs font-semibold text-zinc-600">My Listings</button>
+          <button onclick="switchHubTab('wishlist')" id="hub-tab-wishlist" class="px-4 py-2 rounded-lg text-xs font-semibold text-zinc-600">Saved</button>
+        </div>
+      </div>
+
+      <div id="hub-content" class="bg-white rounded-3xl border border-zinc-200 p-6 shadow-sm"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-zinc-950 text-zinc-400 border-t border-zinc-800 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <svg viewBox="0 0 200 200" class="w-11 h-11 shrink-0">
+          <use href="#lpu-official-seal" />
+        </svg>
+        <div>
+          <div class="font-display font-bold text-white text-base">LPU VertoExchange <span class="text-lpu-orange">AI</span></div>
+          <p class="text-xs text-zinc-500">Lovely Professional University • Jalandhar–Delhi G.T. Road, Phagwara, Punjab (India)</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs">
+        <button onclick="startGuidedTour()" class="hover:text-lpu-orange transition">Replay Tour</button>
+        <span>•</span>
+        <button onclick="openListModal()" class="hover:text-lpu-orange transition">List an Item</button>
+        <span>•</span>
+        <button onclick="resetDemoData()" class="text-zinc-500 hover:text-red-400 transition">Reset Demo Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: AI UPLOAD & LIST ITEM STUDIO -->
+  <div id="list-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+      <button onclick="closeListModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-lpu-orange text-white flex items-center justify-center">
+          <i data-lucide="wand-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-xl text-lpu-dark">AI Lister Studio</h3>
+          <p class="text-xs text-zinc-500">Upload a product to Rent, Sell, or Both inside LPU Campus</p>
+        </div>
+      </div>
+
+      <form onsubmit="publishItem(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Product Photo (Optional)</label>
+          <div class="flex items-center gap-4">
+            <label class="flex-1 cursor-pointer border-2 border-dashed border-zinc-300 hover:border-lpu-orange rounded-2xl p-4 text-center transition bg-zinc-50">
+              <input type="file" id="item-image-input" accept="image/*" class="hidden" onchange="previewUploadedImage(event)" />
+              <div class="flex items-center justify-center gap-2 text-sm text-zinc-600 font-medium">
+                <i data-lucide="image-plus" class="w-5 h-5 text-lpu-orange"></i>
+                <span id="upload-label-text">Click to upload photo from phone or laptop</span>
+              </div>
+            </label>
+            <img id="upload-preview" class="hidden w-20 h-20 rounded-xl object-cover border border-zinc-200" alt="Preview" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Item Name *</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="item-title" required type="text" placeholder="e.g. Casio fx-991EX Calculator, Hero Cycle, DSLR Camera"
+              class="flex-1 px-4 py-2.5 rounded-xl border border-zinc-300 focus:border-lpu-orange outline-none text-sm" />
+            <button type="button" onclick="aiAutoFillListing()" class="px-4 py-2.5 rounded-xl bg-lpu-dark hover:bg-lpu-orange text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> AI Auto-Fill &amp; Price
+            </button>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Category</label>
+            <select id="item-category" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm bg-white outline-none focus:border-lpu-orange">
+              <option value="Electronics">Electronics &amp; Calculators</option>
+              <option value="Books & Lab">Books &amp; Lab Gear</option>
+              <option value="Cycles">Cycles &amp; Mobility</option>
+              <option value="Cameras & Gaming">Cameras &amp; Gaming</option>
+              <option value="Hostel Gear">Hostel Essentials</option>
+              <option value="Sports & Music">Sports &amp; Music</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1.5">LPU Safe Meetup Zone</label>
+            <select id="item-zone" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm bg-white outline-none focus:border-lpu-orange">
+              <option value="Uni-Mall">Uni-Mall Atrium</option>
+              <option value="Block 32">Block 32 (CSE Hub)</option>
+              <option value="Block 34">Block 34 / 38</option>
+              <option value="BH Hostels">Boys Hostels (BH-1..8)</option>
+              <option value="GH Hostels">Girls Hostels (GH-1..6)</option>
+              <option value="Central Library">Central Library &amp; Unipolis</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-3">
+          <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+            <span class="text-zinc-700">Listing Mode:</span>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="allow-rent" checked onchange="togglePriceInputs()" class="accent-lpu-orange w-4 h-4" /> Rent (Daily)
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="allow-buy" checked onchange="togglePriceInputs()" class="accent-lpu-orange w-4 h-4" /> Sell (Buy Now)
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div id="rent-price-group">
+              <label class="block text-xs font-medium text-zinc-600 mb-1">Rent Price (₹ / day)</label>
+              <input id="item-rent-price" type="number" min="5" placeholder="e.g. 40" class="w-full px-3.5 py-2 rounded-xl border border-zinc-300 text-sm bg-white outline-none focus:border-lpu-orange" />
+            </div>
+            <div id="buy-price-group">
+              <label class="block text-xs font-medium text-zinc-600 mb-1">Buy Now Price (₹)</label>
+              <input id="item-buy-price" type="number" min="20" placeholder="e.g. 850" class="w-full px-3.5 py-2 rounded-xl border border-zinc-300 text-sm bg-white outline-none focus:border-lpu-orange" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Description &amp; Condition</label>
+          <textarea id="item-desc" rows="3" required placeholder="Condition, accessories included, preferred hostel/block timing..."
+            class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 focus:border-lpu-orange outline-none text-sm"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeListModal()" class="px-5 py-2.5 rounded-xl border border-zinc-300 text-sm font-semibold text-zinc-600 hover:bg-zinc-50">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-lpu-orange hover:bg-lpu-orangeDark text-white text-sm font-semibold shadow-md">Publish to LPU Market</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: RENT / BUY CHECKOUT & QR PASS -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative my-8" id="checkout-modal-body"></div>
+  </div>
+
+  <!-- MODAL 3: SELLER CHAT DRAWER -->
+  <div id="chat-modal" class="fixed bottom-4 right-4 z-50 hidden w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-zinc-200 overflow-hidden flex flex-col">
+    <div class="bg-lpu-dark text-white px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-lpu-orange text-white font-bold text-xs flex items-center justify-center" id="chat-avatar">VS</div>
+        <div>
+          <div class="text-sm font-bold" id="chat-seller-name">Verto Seller</div>
+          <div class="text-[10px] text-emerald-400" id="chat-item-label">Online • @lpu.in verified</div>
+        </div>
+      </div>
+      <button onclick="closeChat()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <div id="chat-messages" class="p-4 h-60 overflow-y-auto space-y-3 bg-zinc-50 text-xs"></div>
+    <form onsubmit="sendChatMessage(event)" class="p-2.5 bg-white border-t border-zinc-200 flex gap-2">
+      <input id="chat-input" type="text" placeholder="Ask about pickup time or condition..." class="flex-1 px-3 py-2 rounded-xl border border-zinc-300 text-xs outline-none focus:border-lpu-orange" />
+      <button type="submit" class="px-3 py-2 rounded-xl bg-lpu-orange text-white text-xs font-semibold">Send</button>
+    </form>
+  </div>
+
+  <!-- MODAL 4: VERTO STUDENT ID CARD -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="toggleProfileModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <div class="rounded-2xl bg-gradient-to-br from-lpu-dark to-zinc-900 text-white p-5 border border-lpu-orange/40">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <svg viewBox="0 0 200 200" class="w-7 h-7"><use href="#lpu-official-seal" /></svg>
+            <span class="text-xs font-bold tracking-wider text-lpu-orange uppercase">LPU Verto Pass</span>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">Verified ID</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-lpu-orange text-white font-display font-extrabold text-xl flex items-center justify-center">RS</div>
+          <div>
+            <div class="font-display font-bold text-lg">Rohan Sharma</div>
+            <div class="text-xs text-zinc-400">Reg No: 12308412 • B.Tech CSE</div>
+            <div class="text-xs text-zinc-400">Hostel: BH-4 • rohan.12308412@lpu.in</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-zinc-800 text-center text-xs">
+          <div><div class="font-bold text-white text-base">4.9 ★</div><div class="text-zinc-400 text-[10px]">Verto Trust</div></div>
+          <div><div class="font-bold text-emerald-400 text-base">₹0</div><div class="text-zinc-400 text-[10px]">Deposit Fee</div></div>
+          <div><div class="font-bold text-lpu-orange text-base">12</div><div class="text-zinc-400 text-[10px]">Campus Trades</div></div>
+        </div>
+      </div>
+      <p class="text-xs text-zinc-500 mt-4 text-center">Verified LPU students get instant zero-deposit rentals &amp; campus meetup protection.</p>
+    </div>
+  </div>
+
+  <!-- GUIDED SPOTLIGHT TOUR CONTROLLER -->
+  <div id="tour-controller" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden w-[92%] max-w-md bg-white rounded-2xl shadow-2xl border-2 border-lpu-orange p-5">
+    <div class="flex items-center justify-between mb-2">
+      <span id="tour-step-badge" class="text-[11px] font-bold uppercase tracking-wider text-lpu-orange bg-lpu-orangeLight px-2.5 py-0.5 rounded-full">Step 1 of 6</span>
+      <button onclick="endGuidedTour()" class="text-xs text-zinc-400 hover:text-zinc-700 font-medium">Skip Tour</button>
+    </div>
+    <h4 id="tour-title" class="font-display font-bold text-base text-lpu-dark">Welcome to LPU VertoExchange</h4>
+    <p id="tour-desc" class="text-xs text-zinc-600 mt-1 leading-relaxed"></p>
+    <div class="flex items-center justify-between mt-4 pt-3 border-t border-zinc-100">
+      <button id="tour-prev-btn" onclick="prevTourStep()" class="px-3.5 py-1.5 rounded-lg border border-zinc-300 text-xs font-semibold text-zinc-700 hover:bg-zinc-50">Back</button>
+      <div class="flex gap-1" id="tour-dots"></div>
+      <button id="tour-next-btn" onclick="nextTourStep()" class="px-4 py-1.5 rounded-lg bg-lpu-orange hover:bg-lpu-orangeDark text-white text-xs font-semibold">Next →</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-20 right-5 z-[80] hidden max-w-sm bg-lpu-dark text-white px-4 py-3 rounded-xl shadow-xl border border-lpu-orange/40 text-xs font-medium flex items-center gap-2.5">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-lpu-orange shrink-0"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'lpu_verto_exchange_v2';
+
+    const CATEGORIES = [
+      { id: 'all', label: 'All Categories', icon: 'layout-grid' },
+      { id: 'Electronics', label: 'Electronics', icon: 'cpu' },
+      { id: 'Books & Lab', label: 'Books & Lab', icon: 'book-open' },
+      { id: 'Cycles', label: 'Cycles & Mobility', icon: 'bike' },
+      { id: 'Cameras & Gaming', label: 'Cameras & Gaming', icon: 'camera' },
+      { id: 'Hostel Gear', label: 'Hostel Gear', icon: 'lamp' },
+      { id: 'Sports & Music', label: 'Sports & Music', icon: 'music' }
+    ];
+
+    const CAMPUS_ZONES = [
+      { name: 'Uni-Mall', fullName: 'Uni-Mall Atrium (Ground Floor)', desc: 'Main commercial hub near CCD & food court. Ideal for electronics & books.', safety: 'CCTV + Guarded 8AM–10PM' },
+      { name: 'Block 32', fullName: 'Block 32 — CSE & Tech Lobby', desc: 'High-traffic academic block ideal for calculators, laptops & engineering drafters.', safety: 'Academic Security Desk' },
+      { name: 'Block 34', fullName: 'Block 34 / 38 Courtyard', desc: 'Central engineering & design courtyard for lab coats, kits & studio gear.', safety: 'Block Turnstile Verified' },
+      { name: 'BH Hostels', fullName: 'Boys Hostels (BH-1 to BH-8 Gates)', desc: 'Quick evening handovers for cycles, kettles, coolers, sports gear & textbooks.', safety: 'Biometric Hostel Gate' },
+      { name: 'GH Hostels', fullName: 'Girls Hostels (GH-1 to GH-6 Gates)', desc: 'Safe warden-adjacent gate exchange for hostel essentials, lamps & cycles.', safety: '24x7 Warden & Guard Post' },
+      { name: 'Central Library', fullName: 'Central Library & Unipolis Plaza', desc: 'Meetup spot for semester books, DSLR rentals for YouthVibe & guitars.', safety: 'Campus Patrol Hub' }
+    ];
+
+    const DEFAULT_ITEMS = [
+      {
+        id: 'item-1',
+        title: 'Casio fx-991EX ClassWiz Scientific Calculator',
+        category: 'Electronics',
+        zone: 'Block 32',
+        rentPrice: 35,
+        buyPrice: 780,
+        allowRent: true,
+        allowBuy: true,
+        seller: 'Ananya Verma',
+        regNo: '12204891',
+        rating: 4.9,
+        badge: 'Exam Hot • AI Fair Price',
+        desc: 'Original Casio ClassWiz in mint condition. Approved for all LPU mid-term & end-term exams. Pickup right outside Block 32 lobby.',
+        icon: 'calculator',
+        gradient: 'from-orange-500/15 to-amber-500/20',
+        image: null,
+        isMine: false
+      },
+      {
+        id: 'item-2',
+        title: 'Sony Alpha A6400 Mirrorless Camera + 16-50mm Lens',
+        category: 'Cameras & Gaming',
+        zone: 'Central Library',
+        rentPrice: 350,
+        buyPrice: 44500,
+        allowRent: true,
+        allowBuy: true,
+        seller: 'Kabir Gill',
+        regNo: '12109332',
+        rating: 5.0,
+        badge: 'YouthVibe Favorite',
+        desc: '4K HDR video ready, includes 64GB SD card, 2 batteries & carry bag. Ideal for Unipolis fests, reels & photography clubs.',
+        icon: 'camera',
+        gradient: 'from-zinc-800/10 to-orange-500/20',
+        image: null,
+        isMine: false
+      },
+      {
+        id: 'item-3',
+        title: 'Hero Sprint Next 26T Geared Campus Cycle',
+        category: 'Cycles',
+        zone: 'BH Hostels',
+        rentPrice: 60,
+        buyPrice: 3600,
+        allowRent: true,
+        allowBuy: true,
+        seller: 'Harshvardhan S.',
+        regNo: '12214509',
+        rating: 4.8,
+        badge: 'High Demand',
+        desc: 'Smooth 21-speed Shimano gears, includes number lock and bell. Parked near BH-4 cycle stand for quick hostel-to-class rides.',
+        icon: 'bike',
+        gradient: 'from-emerald-500/15 to-teal-500/15',
+        image: null,
+        isMine: false
+      },
+      {
+        id: 'item-4',
+        title: 'White Chemistry / Pharma Lab Coat (Size M) + Goggles',
+        category: 'Books & Lab',
+        zone: 'Block 34',
+        rentPrice: 25,
+        buyPrice: 260,
+        allowRent: true,
+        allowBuy: true,
+        seller: 'Meera Krishnan',
+        regNo: '12301140',
+        rating: 4.9,
+        badge: 'Save 75% vs Retail',
+        desc: 'Freshly laundered thick cotton lab apron with LPU-standard full sleeves. Free safety goggles included.',
+        icon: 'flask-conical',
+        gradient: 'from-sky-500/15 to-indigo-500/15',
+        image: null,
+        isMine: false
+      },
+      {
+        id: 'item-5',
+        title: 'Engineering Drawing Mini-Drafter + Roll-N-Draw Set',
+        category: 'Books & Lab',
+        zone: 'Uni-Mall',
+        rentPrice: 30,
+        buyPrice: 390,
+        allowRent: true,
+        allowBuy: true,
+        seller: 'Devansh Patel',
+        regNo: '12207812',
+        rating: 4.7,
+        badge: 'Fresher Must-Have',
+        desc: 'Complete Omega drafter set with clips and carry tube. Used for one semester only.',
+        icon: 'compass',
+        gradient: 'from-amber-500/20 to-rose-500/15',
+        image: null,
+        isMine: false
+      },
+      {
+        id: 'item-6',
+        title: 'Yamaha F280 Acoustic Guitar + Padded Carry Bag',
+        category: 'Sports & Music',
+        zone: 'GH Hostels',
+        rentPrice: 90,
+        buyPrice: 5400,
+        allowRent: true,
+        allowBuy: true,
+        seller: 'Sana Kapoor',
+        regNo: '12106544',
+        rating: 5.0,
+        badge: 'AI Fair Price',
+        desc: 'Warm tone, new strings installed last week. Available for hostel jam sessions or outright purchase.',
+        icon: 'music',
+        gradient: 'from-purple-500/15 to-pink-500/15',
+        image: null,
+        isMine: false
+      },
+      {
+        id: 'item-7',
+        title: 'Prestige 1.5L Electric Kettle + Study LED Desk Lamp',
+        category: 'Hostel Gear',
+        zone: 'BH Hostels',
+        rentPrice: 25,
+        buyPrice: 650,
+        allowRent: true,
+        allowBuy: true,
+        seller: 'Rohan Sharma',
+        regNo: '12308412',
+        rating: 4.9,
+        badge: 'My Listing',
+        desc: 'Great combo for late-night exam prep in BH-4. Auto cut-off kettle + 3-brightness touch LED lamp.',
+        icon: 'lamp',
+        gradient: 'from-orange-400/20 to-yellow-500/15',
+        image: null,
+        isMine: true
+      },
+      {
+        id: 'item-8',
+        title: 'Introduction to Algorithms (CLRS 4th Ed) + DSA Notes',
+        category: 'Books & Lab',
+        zone: 'Central Library',
+        rentPrice: 20,
+        buyPrice: 520,
+        allowRent: true,
+        allowBuy: true,
+        seller: 'Siddharth Rao',
+        regNo: '12103981',
+        rating: 4.8,
+        badge: 'Placement Prep',
+        desc: 'Clean copy with highlighted interview patterns and handwritten LPU CSE placement cheat-sheets.',
+        icon: 'book-open',
+        gradient: 'from-indigo-500/15 to-cyan-500/15',
+        image: null,
+        isMine: false
+      }
+    ];
+
+    const DEFAULT_ORDERS = [
+      {
+        id: 'ORD-LPU-8841',
+        itemId: 'item-1',
+        itemTitle: 'Casio fx-991EX ClassWiz Scientific Calculator',
+        type: 'rent',
+        days: 3,
+        total: 105,
+        zone: 'Block 32',
+        seller: 'Ananya Verma',
+        status: 'Active Rental • Return in 2 days',
+        qrCode: 'LPU-QR-991EX-32'
+      }
+    ];
+
+    let state = loadState();
+    let activeMode = 'all';
+    let activeCategory = 'all';
+    let activeZone = 'all';
+    let activeAiQuery = '';
+    let activeHubTab = 'orders';
+    let uploadedImageDataUrl = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items)) return parsed;
+        }
+      } catch (e) {}
+      return { items: DEFAULT_ITEMS, orders: DEFAULT_ORDERS, wishlist: ['item-2'] };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateBadges();
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = { items: DEFAULT_ITEMS, orders: DEFAULT_ORDERS, wishlist: ['item-2'] };
+      saveState();
+      clearAllFilters();
+      renderAll();
+      showToast('Demo data restored to default LPU campus listings.');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3400);
+    }
+
+    function updateBadges() {
+      document.getElementById('nav-order-badge').textContent = state.orders.length;
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat.id;
+        return `
+          <button onclick="setCategoryFilter('${cat.id}')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition border ${
+              isActive
+                ? 'bg-lpu-orange text-white border-lpu-orange shadow-sm'
+                : 'bg-white text-zinc-600 border-zinc-200 hover:border-lpu-orange/50 hover:text-lpu-dark'
+            }">
+            <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getFilteredItems() {
+      return state.items.filter(item => {
+        if (activeMode === 'rent' && !item.allowRent) return false;
+        if (activeMode === 'buy' && !item.allowBuy) return false;
+        if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+        if (activeZone !== 'all' && !item.zone.toLowerCase().includes(activeZone.toLowerCase())) return false;
+        if (activeAiQuery) {
+          const q = activeAiQuery.toLowerCase();
+          const haystack = `${item.title} ${item.category} ${item.zone} ${item.desc} ${item.badge}`.toLowerCase();
+          const keywords = q.split(/\s+/).filter(w => w.length > 2 && !['for','near','and','the','need','want','rent','buy'].includes(w));
+          if (keywords.length > 0 && !keywords.some(k => haystack.includes(k))) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-state');
+      const items = getFilteredItems();
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = items.map(item => {
+        const isWishlisted = state.wishlist.includes(item.id);
+        return `
+          <div class="group bg-white rounded-2xl border border-zinc-200 overflow-hidden hover:shadow-xl hover:border-lpu-orange/50 transition flex flex-col">
+            <div class="relative h-44 bg-gradient-to-br ${item.gradient || 'from-orange-500/15 to-amber-500/15'} flex items-center justify-center overflow-hidden">
+              ${item.image
+                ? `<img src="${item.image}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`
+                : `<div class="w-18 h-18 p-4 rounded-2xl bg-white shadow-md flex items-center justify-center text-lpu-orange group-hover:scale-110 transition">
+                     <i data-lucide="${item.icon || 'package'}" class="w-9 h-9"></i>
+                   </div>`
+              }
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur text-[10px] font-bold text-lpu-dark shadow-sm border border-zinc-200">
+                ${escapeHtml(item.badge || 'AI Verified')}
+              </span>
+              <button onclick="toggleWishlist('${item.id}')" title="Save item"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 flex items-center justify-center shadow-sm hover:scale-110 transition ${isWishlisted ? 'text-rose-500' : 'text-zinc-400'}">
+                <i data-lucide="heart" class="w-4 h-4 ${isWishlisted ? 'fill-current' : ''}"></i>
+              </button>
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-lpu-dark/85 text-white text-[10px] font-medium flex items-center gap-1 backdrop-blur">
+                <i data-lucide="map-pin" class="w-3 h-3 text-lpu-orange"></i> ${escapeHtml(item.zone)}
+              </span>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="text-[11px] font-semibold text-lpu-orange uppercase tracking-wide">${escapeHtml(item.category)}</div>
+              <h3 class="font-display font-bold text-sm sm:text-base text-lpu-dark mt-1 line-clamp-2 leading-snug">${escapeHtml(item.title)}</h3>
+              <p class="text-xs text-zinc-500 mt-1.5 line-clamp-2 flex-1">${escapeHtml(item.desc)}</p>
+
+              <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between gap-2">
+                <div>
+                  ${item.allowRent ? `<div class="text-sm font-extrabold text-emerald-700">₹${item.rentPrice}<span class="text-[11px] font-normal text-zinc-500">/day</span></div>` : ''}
+                  ${item.allowBuy ? `<div class="text-xs font-bold text-zinc-800">Buy: ₹${Number(item.buyPrice).toLocaleString('en-IN')}</div>` : ''}
+                </div>
+                <div class="text-right">
+                  <div class="text-[11px] font-semibold text-zinc-700">${escapeHtml(item.seller)}</div>
+                  <div class="text-[10px] text-zinc-400 flex items-center justify-end gap-0.5">
+                    <i data-lucide="star" class="w-3 h-3 text-amber-400 fill-current"></i> ${item.rating} • Verified
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-5 gap-2 mt-3.5">
+                ${item.allowRent
+                  ? `<button onclick="openCheckout('${item.id}', 'rent')" class="${item.allowBuy ? 'col-span-2' : 'col-span-4'} py-2 rounded-xl bg-lpu-orange hover:bg-lpu-orangeDark text-white text-xs font-semibold transition">Rent</button>`
+                  : ''
+                }
+                ${item.allowBuy
+                  ? `<button onclick="openCheckout('${item.id}', 'buy')" class="${item.allowRent ? 'col-span-2' : 'col-span-4'} py-2 rounded-xl bg-lpu-dark hover:bg-zinc-800 text-white text-xs font-semibold transition">Buy</button>`
+                  : ''
+                }
+                <button onclick="openChat('${item.id}')" title="Chat with seller" class="col-span-1 py-2 rounded-xl border border-zinc-200 hover:border-lpu-orange text-zinc-600 hover:text-lpu-orange flex items-center justify-center transition">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function renderCampusZones() {
+      const container = document.getElementById('campus-zones-grid');
+      container.innerHTML = CAMPUS_ZONES.map(z => {
+        const count = state.items.filter(i => i.zone.toLowerCase().includes(z.name.toLowerCase())).length;
+        return `
+          <div onclick="filterByCampusZone('${z.name}')" class="cursor-pointer group p-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-lpu-orange transition">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-lpu-orange/15 text-lpu-orange text-xs font-bold">${count} Active Item${count === 1 ? '' : 's'}</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-lpu-orange transition"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white group-hover:text-lpu-orange transition">${z.fullName}</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">${z.desc}</p>
+            <div class="mt-4 pt-3 border-t border-zinc-800 text-[11px] text-emerald-400 flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> ${z.safety}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHub() {
+      const container = document.getElementById('hub-content');
+      if (activeHubTab === 'orders') {
+        if (state.orders.length === 0) {
+          container.innerHTML = `<div class="text-center py-10 text-zinc-500 text-sm">No active rentals or orders yet. Rent or buy any item above.</div>`;
+        } else {
+          container.innerHTML = `
+            <div class="space-y-4">
+              ${state.orders.map(ord => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl border border-zinc-200 bg-zinc-50/70">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${ord.type === 'rent' ? 'bg-lpu-orangeLight text-lpu-orangeDark' : 'bg-emerald-100 text-emerald-700'}">
+                        ${ord.type === 'rent' ? `Rental (${ord.days} days)` : 'Purchased'}
+                      </span>
+                      <span class="text-xs text-zinc-400 font-mono">${ord.id}</span>
+                    </div>
+                    <h4 class="font-display font-bold text-base text-lpu-dark mt-1">${escapeHtml(ord.itemTitle)}</h4>
+                    <p class="text-xs text-zinc-500 mt-0.5">Pickup: <strong>${escapeHtml(ord.zone)}</strong> • Seller: ${escapeHtml(ord.seller)} • <span class="text-emerald-600 font-semibold">${escapeHtml(ord.status)}</span></p>
+                  </div>
+                  <div class="flex items-center gap-3 shrink-0">
+                    <div class="text-right">
+                      <div class="font-display font-bold text-lg text-lpu-dark">₹${Number(ord.total).toLocaleString('en-IN')}</div>
+                      <div class="text-[10px] text-zinc-400">Zero Campus Fee</div>
+                    </div>
+                    <button onclick="showQrPass('${ord.id}')" class="px-3.5 py-2 rounded-xl bg-lpu-dark hover:bg-lpu-orange text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                      <i data-lucide="qr-code" class="w-4 h-4"></i> QR Pass
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      } else if (activeHubTab === 'listings') {
+        const myItems = state.items.filter(i => i.isMine);
+        if (myItems.length === 0) {
+          container.innerHTML = `<div class="text-center py-10 text-zinc-500 text-sm">You haven't uploaded any items yet. Click <strong>List Item</strong> in the top bar!</div>`;
+        } else {
+          container.innerHTML = `
+            <div class="grid sm:grid-cols-2 gap-4">
+              ${myItems.map(item => `
+                <div class="p-4 rounded-2xl border border-zinc-200 flex items-center justify-between gap-4">
+                  <div>
+                    <span class="text-[10px] font-bold text-lpu-orange uppercase">${escapeHtml(item.category)} • ${escapeHtml(item.zone)}</span>
+                    <h4 class="font-display font-bold text-sm text-lpu-dark mt-0.5">${escapeHtml(item.title)}</h4>
+                    <div class="text-xs text-zinc-500 mt-1">
+                      ${item.allowRent ? `Rent ₹${item.rentPrice}/day` : ''} ${item.allowRent && item.allowBuy ? '•' : ''} ${item.allowBuy ? `Buy ₹${item.buyPrice}` : ''}
+                    </div>
+                  </div>
+                  <button onclick="deleteMyItem('${item.id}')" class="px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold">Remove</button>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      } else {
+        const saved = state.items.filter(i => state.wishlist.includes(i.id));
+        if (saved.length === 0) {
+          container.innerHTML = `<div class="text-center py-10 text-zinc-500 text-sm">No saved items yet. Tap the heart icon on any listing.</div>`;
+        } else {
+          container.innerHTML = `
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${saved.map(item => `
+                <div class="p-4 rounded-2xl border border-zinc-200 flex items-center justify-between gap-3">
+                  <div>
+                    <h4 class="font-display font-bold text-sm text-lpu-dark">${escapeHtml(item.title)}</h4>
+                    <div class="text-xs text-zinc-500 mt-0.5">${escapeHtml(item.zone)} • Rent ₹${item.rentPrice || '-'}/d</div>
+                  </div>
+                  <button onclick="openCheckout('${item.id}', '${item.allowRent ? 'rent' : 'buy'}')" class="px-3 py-1.5 rounded-lg bg-lpu-orange text-white text-xs font-semibold">View</button>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function renderAll() {
+      renderCategoryPills();
+      renderProducts();
+      renderCampusZones();
+      renderHub();
+      updateBadges();
+      lucide.createIcons();
+    }
+
+    function setModeFilter(mode) {
+      activeMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-lpu-dark', 'shadow-sm');
+        btn.classList.add('text-zinc-600');
+      });
+      const activeBtn = document.getElementById(`mode-${mode}`);
+      activeBtn.classList.add('bg-white', 'text-lpu-dark', 'shadow-sm');
+      activeBtn.classList.remove('text-zinc-600');
+      renderProducts();
+    }
+
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    function setZoneFilter(zone) {
+      activeZone = zone;
+      document.getElementById('zone-select').value = zone;
+      renderProducts();
+    }
+
+    function filterByCampusZone(zone) {
+      setZoneFilter(zone);
+      jumpToSection('marketplace');
+      showToast(`Showing items available near ${zone}`);
+    }
+
+    function clearAllFilters() {
+      activeMode = 'all';
+      activeCategory = 'all';
+      activeZone = 'all';
+      activeAiQuery = '';
+      document.getElementById('ai-query-input').value = '';
+      document.getElementById('ai-response-box').classList.add('hidden');
+      document.getElementById('zone-select').value = 'all';
+      setModeFilter('all');
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    function handleAiSearch(e) {
+      e.preventDefault();
+      const query = document.getElementById('ai-query-input').value.trim();
+      if (!query) return clearAllFilters();
+      activeAiQuery = query;
+      if (query.toLowerCase().includes('rent')) setModeFilter('rent');
+      else if (query.toLowerCase().includes('buy')) setModeFilter('buy');
+
+      const matches = getFilteredItems();
+      const box = document.getElementById('ai-response-box');
+      const text = document.getElementById('ai-response-text');
+      box.classList.remove('hidden');
+
+      if (matches.length > 0) {
+        text.innerHTML = `<strong>VertoAI Found ${matches.length} Match${matches.length > 1 ? 'es' : ''}:</strong> Filtered for <em>"${escapeHtml(query)}"</em>. Top pick: <strong>${escapeHtml(matches[0].title)}</strong> at <strong>${escapeHtml(matches[0].zone)}</strong>.`;
+      } else {
+        text.innerHTML = `<strong>VertoAI Tip:</strong> No exact match for <em>"${escapeHtml(query)}"</em>. Try broader keywords or click <strong>Reset</strong>.`;
+      }
+      renderProducts();
+      document.getElementById('marketplace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function runQuickPrompt(q) {
+      document.getElementById('ai-query-input').value = q;
+      handleAiSearch({ preventDefault: () => {} });
+    }
+
+    function openListModal() {
+      document.getElementById('list-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeListModal() {
+      document.getElementById('list-modal').classList.add('hidden');
+    }
+
+    function previewUploadedImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        uploadedImageDataUrl = evt.target.result;
+        const img = document.getElementById('upload-preview');
+        img.src = uploadedImageDataUrl;
+        img.classList.remove('hidden');
+        document.getElementById('upload-label-text').textContent = file.name;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function togglePriceInputs() {
+      const rentChecked = document.getElementById('allow-rent').checked;
+      const buyChecked = document.getElementById('allow-buy').checked;
+      document.getElementById('rent-price-group').style.opacity = rentChecked ? '1' : '0.4';
+      document.getElementById('buy-price-group').style.opacity = buyChecked ? '1' : '0.4';
+    }
+
+    function aiAutoFillListing() {
+      const title = document.getElementById('item-title').value.trim();
+      if (!title) {
+        document.getElementById('item-title').value = 'Casio fx-991EX Scientific Calculator + Cover';
+      }
+      const t = document.getElementById('item-title').value.toLowerCase();
+
+      let cat = 'Electronics', zone = 'Block 32', rent = 40, buy = 850, desc = '';
+      if (t.includes('cycle') || t.includes('bike') || t.includes('scooter')) {
+        cat = 'Cycles'; zone = 'BH Hostels'; rent = 65; buy = 3800;
+        desc = 'Smooth campus ride, well-oiled chain, includes lock. Ideal for quick hostel-to-academic-block commutes.';
+      } else if (t.includes('camera') || t.includes('dslr') || t.includes('gopro') || t.includes('ps5')) {
+        cat = 'Cameras & Gaming'; zone = 'Central Library'; rent = 320; buy = 28500;
+        desc = 'Clean lens & sensor, battery + charger included. Perfect for LPU fests, YouthVibe & club shoots.';
+      } else if (t.includes('coat') || t.includes('book') || t.includes('drafter') || t.includes('notes')) {
+        cat = 'Books & Lab'; zone = 'Block 34'; rent = 25; buy = 320;
+        desc = 'Gently used for one semester, LPU syllabus verified. Ready for instant handover between classes.';
+      } else if (t.includes('guitar') || t.includes('badminton') || t.includes('cricket')) {
+        cat = 'Sports & Music'; zone = 'GH Hostels'; rent = 70; buy = 2400;
+        desc = 'Great condition, zero defects. Ideal for evening hostel grounds or cultural practice.';
+      } else if (t.includes('kettle') || t.includes('lamp') || t.includes('cooler') || t.includes('iron')) {
+        cat = 'Hostel Gear'; zone = 'BH Hostels'; rent = 30; buy = 750;
+        desc = 'Tested & working perfectly in hostel rooms. Clean condition with original power cord.';
+      } else {
+        cat = 'Electronics'; zone = 'Uni-Mall'; rent = 45; buy = 1100;
+        desc = 'Verified working condition, lightly used on campus. Available for daily student rent or instant purchase at Uni-Mall.';
+      }
+
+      document.getElementById('item-category').value = cat;
+      document.getElementById('item-zone').value = zone;
+      document.getElementById('item-rent-price').value = rent;
+      document.getElementById('item-buy-price').value = buy;
+      document.getElementById('item-desc').value = desc;
+      showToast('VertoAI generated fair campus pricing & description.');
+    }
+
+    function publishItem(e) {
+      e.preventDefault();
+      const title = document.getElementById('item-title').value.trim();
+      const category = document.getElementById('item-category').value;
+      const zone = document.getElementById('item-zone').value;
+      const allowRent = document.getElementById('allow-rent').checked;
+      const allowBuy = document.getElementById('allow-buy').checked;
+      const rentPrice = parseInt(document.getElementById('item-rent-price').value || '40', 10);
+      const buyPrice = parseInt(document.getElementById('item-buy-price').value || '800', 10);
+      const desc = document.getElementById('item-desc').value.trim();
+
+      if (!allowRent && !allowBuy) {
+        alert('Please enable at least Rent or Buy!');
+        return;
+      }
+
+      const iconMap = {
+        'Electronics': 'cpu',
+        'Books & Lab': 'book-open',
+        'Cycles': 'bike',
+        'Cameras & Gaming': 'camera',
+        'Hostel Gear': 'lamp',
+        'Sports & Music': 'music'
+      };
+
+      const newItem = {
+        id: 'item-' + Date.now(),
+        title,
+        category,
+        zone,
+        rentPrice,
+        buyPrice,
+        allowRent,
+        allowBuy,
+        seller: 'Rohan Sharma (You)',
+        regNo: '12308412',
+        rating: 5.0,
+        badge: 'New • AI Priced',
+        desc,
+        icon: iconMap[category] || 'package',
+        gradient: 'from-lpu-orange/20 to-amber-500/20',
+        image: uploadedImageDataUrl,
+        isMine: true
+      };
+
+      state.items.unshift(newItem);
+      saveState();
+      closeListModal();
+      e.target.reset();
+      uploadedImageDataUrl = null;
+      document.getElementById('upload-preview').classList.add('hidden');
+      document.getElementById('upload-label-text').textContent = 'Click to upload photo from phone or laptop';
+
+      clearAllFilters();
+      renderAll();
+      jumpToSection('marketplace');
+      showToast(`"${title}" is now live on LPU VertoExchange!`);
+    }
+
+    function deleteMyItem(id) {
+      state.items = state.items.filter(i => i.id !== id);
+      saveState();
+      renderAll();
+      showToast('Listing removed from campus market.');
+    }
+
+    function openCheckout(itemId, mode) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const modal = document.getElementById('checkout-modal');
+      const body = document.getElementById('checkout-modal-body');
+
+      body.innerHTML = `
+        <button onclick="closeCheckout()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div class="text-xs font-bold uppercase tracking-wider text-lpu-orange">${mode === 'rent' ? 'Campus Rental Booking' : 'Instant Campus Purchase'}</div>
+        <h3 class="font-display font-bold text-xl text-lpu-dark mt-1">${escapeHtml(item.title)}</h3>
+        <p class="text-xs text-zinc-500 mt-1">Seller: ${escapeHtml(item.seller)} (Reg #${escapeHtml(item.regNo)}) • ${escapeHtml(item.zone)}</p>
+
+        ${item.allowRent && item.allowBuy ? `
+          <div class="grid grid-cols-2 gap-2 p-1 bg-zinc-100 rounded-xl mt-4">
+            <button onclick="openCheckout('${item.id}', 'rent')" class="py-2 rounded-lg text-xs font-bold ${mode === 'rent' ? 'bg-white text-lpu-orange shadow-sm' : 'text-zinc-600'}">Rent (₹${item.rentPrice}/day)</button>
+            <button onclick="openCheckout('${item.id}', 'buy')" class="py-2 rounded-lg text-xs font-bold ${mode === 'buy' ? 'bg-white text-lpu-dark shadow-sm' : 'text-zinc-600'}">Buy Now (₹${item.buyPrice})</button>
+          </div>
+        ` : ''}
+
+        <div class="mt-5 space-y-4">
+          ${mode === 'rent' ? `
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-zinc-700 mb-1.5">
+                <span>Rental Duration</span>
+                <span id="rent-days-label" class="text-lpu-orange font-bold">2 Days</span>
+              </div>
+              <input id="rent-days-slider" type="range" min="1" max="14" value="2"
+                oninput="updateRentCalc(${item.rentPrice})"
+                class="w-full accent-lpu-orange" />
+              <div class="flex justify-between text-[10px] text-zinc-400"><span>1 day</span><span>7 days</span><span>14 days</span></div>
+            </div>
+          ` : ''}
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Confirm LPU Meetup Zone</label>
+            <select id="checkout-zone" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm bg-white outline-none">
+              <option value="${escapeHtml(item.zone)}">${escapeHtml(item.zone)} (Seller's Preferred Spot)</option>
+              <option value="Uni-Mall">Uni-Mall Atrium</option>
+              <option value="Block 32">Block 32 Lobby</option>
+              <option value="BH Hostels">BH-4 Gate</option>
+              <option value="Central Library">Central Library Plaza</option>
+            </select>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-zinc-500">${mode === 'rent' ? 'Rental Subtotal' : 'Item Price'}</span>
+              <span id="checkout-subtotal" class="font-semibold text-zinc-800">₹${mode === 'rent' ? item.rentPrice * 2 : item.buyPrice}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-500">Verto ID Deposit Waiver</span>
+              <span class="text-emerald-600 font-semibold">₹0 (Verified)</span>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-zinc-200 text-sm font-bold text-lpu-dark">
+              <span>Total Payable at Meetup</span>
+              <span id="checkout-total" class="text-lpu-orange">₹${mode === 'rent' ? item.rentPrice * 2 : item.buyPrice}</span>
+            </div>
+          </div>
+
+          <button onclick="confirmOrder('${item.id}', '${mode}')" class="w-full py-3 rounded-xl bg-lpu-orange hover:bg-lpu-orangeDark text-white font-bold text-sm shadow-lg shadow-lpu-orange/25 transition">
+            ${mode === 'rent' ? 'Confirm Rental & Generate QR Pass' : 'Confirm Purchase & Generate QR Pass'}
+          </button>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function updateRentCalc(dailyRate) {
+      const days = parseInt(document.getElementById('rent-days-slider').value, 10);
+      document.getElementById('rent-days-label').textContent = `${days} Day${days > 1 ? 's' : ''}`;
+      const total = days * dailyRate;
+      document.getElementById('checkout-subtotal').textContent = `₹${total}`;
+      document.getElementById('checkout-total').textContent = `₹${total}`;
+    }
+
+    function confirmOrder(itemId, mode) {
+      const item = state.items.find(i => i.id === itemId);
+      const zone = document.getElementById('checkout-zone').value;
+      const days = mode === 'rent' ? parseInt(document.getElementById('rent-days-slider').value, 10) : 0;
+      const total = mode === 'rent' ? days * item.rentPrice : item.buyPrice;
+
+      const order = {
+        id: 'ORD-LPU-' + Math.floor(1000 + Math.random() * 9000),
+        itemId: item.id,
+        itemTitle: item.title,
+        type: mode,
+        days,
+        total,
+        zone,
+        seller: item.seller,
+        status: mode === 'rent' ? `Booked • ${days}d Rental` : 'Confirmed • Ready for Pickup',
+        qrCode: `LPU-PASS-${Math.floor(10000 + Math.random() * 90000)}`
+      };
+
+      state.orders.unshift(order);
+      saveState();
+      renderHub();
+      showQrPass(order.id);
+      showToast('Order confirmed! Show QR pass at campus meetup.');
+    }
+
+    function showQrPass(orderId) {
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      const modal = document.getElementById('checkout-modal');
+      const body = document.getElementById('checkout-modal-body');
+
+      body.innerHTML = `
+        <button onclick="closeCheckout()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div class="text-center py-2">
+          <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-lpu-dark">LPU Campus Handover Pass</h3>
+          <p class="text-xs text-zinc-500 mt-1">Show this QR to <strong>${escapeHtml(ord.seller)}</strong> at <strong>${escapeHtml(ord.zone)}</strong></p>
+
+          <div class="my-5 inline-block p-4 rounded-2xl bg-white border-2 border-lpu-dark shadow-md">
+            <svg viewBox="0 0 100 100" class="w-36 h-36">
+              <rect width="100" height="100" fill="#fff"/>
+              <rect x="8" y="8" width="26" height="26" fill="#18181B"/><rect x="13" y="13" width="16" height="16" fill="#fff"/><rect x="17" y="17" width="8" height="8" fill="#EF7D1A"/>
+              <rect x="66" y="8" width="26" height="26" fill="#18181B"/><rect x="71" y="13" width="16" height="16" fill="#fff"/><rect x="75" y="17" width="8" height="8" fill="#EF7D1A"/>
+              <rect x="8" y="66" width="26" height="26" fill="#18181B"/><rect x="13" y="71" width="16" height="16" fill="#fff"/><rect x="17" y="75" width="8" height="8" fill="#EF7D1A"/>
+              <path d="M42 12h8v8h-8zm12 8h8v8h-8zm-12 16h16v8H42zm-30 12h16v8H12zm24 0h12v12H36zm24-4h16v12H60zm20 12h12v12H80zM44 62h16v16H44zm24 12h12v18H68z" fill="#18181B"/>
+            </svg>
+            <div class="text-[11px] font-mono font-bold text-lpu-dark mt-2">${ord.qrCode}</div>
+          </div>
+
+          <div class="text-xs bg-zinc-50 rounded-xl p-3 border border-zinc-200 text-left space-y-1">
+            <div><strong>Item:</strong> ${escapeHtml(ord.itemTitle)}</div>
+            <div><strong>Order ID:</strong> ${ord.id} • <strong>Amount:</strong> ₹${ord.total}</div>
+          </div>
+
+          <button onclick="closeCheckout()" class="mt-5 w-full py-2.5 rounded-xl bg-lpu-dark text-white text-sm font-semibold">Done</button>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+
+    function toggleWishlist(id) {
+      if (state.wishlist.includes(id)) {
+        state.wishlist = state.wishlist.filter(w => w !== id);
+        showToast('Removed from saved items');
+      } else {
+        state.wishlist.push(id);
+        showToast('Saved to My VertoHub');
+      }
+      saveState();
+      renderProducts();
+      renderHub();
+    }
+
+    function toggleProfileModal() {
+      document.getElementById('profile-modal').classList.toggle('hidden');
+      lucide.createIcons();
+    }
+
+    function switchHubTab(tab) {
+      activeHubTab = tab;
+      ['orders', 'listings', 'wishlist'].forEach(t => {
+        const el = document.getElementById(`hub-tab-${t}`);
+        if (t === tab) {
+          el.classList.add('bg-white', 'text-lpu-dark', 'shadow-sm');
+          el.classList.remove('text-zinc-600');
+        } else {
+          el.classList.remove('bg-white', 'text-lpu-dark', 'shadow-sm');
+          el.classList.add('text-zinc-600');
+        }
+      });
+      renderHub();
+    }
+
+    function openChat(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      document.getElementById('chat-seller-name').textContent = item.seller;
+      document.getElementById('chat-item-label').textContent = `${item.zone} • @lpu.in verified`;
+      document.getElementById('chat-avatar').textContent = item.seller.slice(0, 2).toUpperCase();
+      document.getElementById('chat-messages').innerHTML = `
+        <div class="bg-white p-2.5 rounded-xl border border-zinc-200 max-w-[85%]">
+          Hi! I have <strong>${escapeHtml(item.title)}</strong> ready near <strong>${escapeHtml(item.zone)}</strong>. Let me know when you want to pick it up!
+        </div>
+      `;
+      document.getElementById('chat-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeChat() {
+      document.getElementById('chat-modal').classList.add('hidden');
+    }
+
+    function sendChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+      const box = document.getElementById('chat-messages');
+      box.innerHTML += `<div class="bg-lpu-orange text-white p-2.5 rounded-xl ml-auto max-w-[85%]">${escapeHtml(msg)}</div>`;
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+      setTimeout(() => {
+        box.innerHTML += `<div class="bg-white p-2.5 rounded-xl border border-zinc-200 max-w-[85%]">Sounds good! Confirm the booking to lock the time slot and get your campus QR pass.</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 650);
+    }
+
+    function jumpToSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const TOUR_STEPS = [
+      { id: 'hero', title: '1. LPU VertoExchange AI', desc: 'Exclusive campus rental & resale hub for Lovely Professional University. Zero delivery fees and verified @lpu.in student profiles.' },
+      { id: 'tour-overview', title: '2. Platform Overview', desc: 'Quick roadmap of every feature—jump straight to AI matching, listing studio, or campus meetup zones in one click.' },
+      { id: 'ai-concierge', title: '3. VertoAI Smart Matcher', desc: 'Search in plain English (e.g., "calculator near Block 32") and let AI filter and rank the best student listings.' },
+      { id: 'marketplace', title: '4. Rent & Buy Marketplace', desc: 'Toggle Rent Only or Buy Only, filter by category or block, chat with sellers, and book with zero deposit.' },
+      { id: 'campus-zones', title: '5. Safe LPU Meetup Zones', desc: 'Meet safely at Uni-Mall Atrium, Block 32 Lobby, BH/GH Hostel Gates, or Central Library Plaza.' },
+      { id: 'dashboard', title: '6. My VertoHub & QR Passes', desc: 'Track active rentals, purchased gear, saved items, and generate QR handover passes.' }
+    ];
+
+    let currentTourIdx = 0;
+
+    function startGuidedTour() {
+      currentTourIdx = 0;
+      document.getElementById('tour-controller').classList.remove('hidden');
+      applyTourStep();
+    }
+
+    function applyTourStep() {
+      document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
+      const step = TOUR_STEPS[currentTourIdx];
+      const target = document.getElementById(step.id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => target.classList.add('tour-highlight'), 250);
+      }
+
+      document.getElementById('tour-step-badge').textContent = `Step ${currentTourIdx + 1} of ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-desc').textContent = step.desc;
+      document.getElementById('tour-prev-btn').disabled = currentTourIdx === 0;
+      document.getElementById('tour-prev-btn').style.opacity = currentTourIdx === 0 ? '0.4' : '1';
+      document.getElementById('tour-next-btn').textContent = currentTourIdx === TOUR_STEPS.length - 1 ? 'Finish Tour ✓' : 'Next →';
+
+      document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, idx) =>
+        `<span class="w-2 h-2 rounded-full ${idx === currentTourIdx ? 'bg-lpu-orange' : 'bg-zinc-300'}"></span>`
+      ).join('');
+    }
+
+    function nextTourStep() {
+      if (currentTourIdx >= TOUR_STEPS.length - 1) {
+        endGuidedTour();
+        showToast('Tour complete! Try listing an item or booking a rental.');
+        return;
+      }
+      currentTourIdx++;
+      applyTourStep();
+    }
+
+    function prevTourStep() {
+      if (currentTourIdx > 0) {
+        currentTourIdx--;
+        applyTourStep();
+      }
+    }
+
+    function endGuidedTour() {
+      document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
+      document.getElementById('tour-controller').classList.add('hidden');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
